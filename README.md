@@ -125,12 +125,12 @@ JDK 21.
 mvn package
 ```
 
-The package is `target/build-stats.hpi`. Until the plugin is hosted by the Jenkins project, install that file from **Manage Jenkins → Plugins → Advanced settings → Deploy Plugin**.
+The package is `target/build-stats.hpi`.
 
 ## Publish to the Jenkins update center
 
-Listing on [plugins.jenkins.io](https://plugins.jenkins.io) happens only after the Jenkins hosting team forks this repository into `jenkinsci`. Releases then go out through `.github/workflows/cd.yaml` when ci.jenkins.io reports a passing build. Version numbers look like `123.vabcdef`, not `1.0.0`.
+The plugin is hosted at [jenkinsci/build-stats-plugin](https://github.com/jenkinsci/build-stats-plugin). A release reaches [plugins.jenkins.io](https://plugins.jenkins.io) through `.github/workflows/cd.yaml` after ci.jenkins.io passes a pull request labeled `enhancement` or `bug`. Version numbers look like `123.vabcdef`, not `1.0.0`.
 
-The steps are in the [plugin hosting guide](https://www.jenkins.io/doc/developer/publishing/requesting-hosting/). Open a hosting request in [repository-permissions-updater](https://github.com/jenkins-infra/repository-permissions-updater/issues/new/choose) for `build-stats-plugin`.
+After that release is in the update center, install it from **Manage Jenkins → Plugins → Available plugins**. Search for `build-stats` or **Build Stats**.
 
-A tag on this repository can still attach an `.hpi` to a GitHub Release for a manual install. That release is not the Jenkins update center.
+A git tag can still attach an `.hpi` to a GitHub Release for a manual install. That release is not the Jenkins update center.

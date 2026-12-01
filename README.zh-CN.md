@@ -125,12 +125,12 @@ JDK 21。
 mvn package
 ```
 
-产物是 `target/build-stats.hpi`。在插件被 Jenkins 项目托管之前，从 **系统管理 → 插件管理 → 高级设置 → 部署插件** 安装这个文件。
+产物是 `target/build-stats.hpi`。
 
 ## 上架到 Jenkins 更新中心
 
-出现在 [plugins.jenkins.io](https://plugins.jenkins.io) 之前，要先由 Jenkins 托管团队把这个仓库 fork 到 `jenkinsci`。之后由 `.github/workflows/cd.yaml` 在 ci.jenkins.io 构建通过时发布。版本号形如 `123.vabcdef`，不是 `1.0.0`。
+插件已经托管在 [jenkinsci/build-stats-plugin](https://github.com/jenkinsci/build-stats-plugin)。带 `enhancement` 或 `bug` 标签的 pull request 在 ci.jenkins.io 构建通过后，由 `.github/workflows/cd.yaml` 发布到 [plugins.jenkins.io](https://plugins.jenkins.io)。版本号形如 `123.vabcdef`，不是 `1.0.0`。
 
-步骤见 [插件托管说明](https://www.jenkins.io/doc/developer/publishing/requesting-hosting/)。在 [repository-permissions-updater](https://github.com/jenkins-infra/repository-permissions-updater/issues/new/choose) 为 `build-stats-plugin` 提交 Hosting request。
+发布进入更新中心后，从 **系统管理 → 插件管理 → 可用插件** 安装。搜索 `build-stats` 或 **Build Stats**。
 
-在此之前，给这个仓库打 tag 仍会在 GitHub Release 里附上 `.hpi`，方便手动安装。那不是 Jenkins 更新中心。
+给仓库打 git tag 仍会在 GitHub Release 里附上 `.hpi`，方便手动安装。那不是 Jenkins 更新中心。
