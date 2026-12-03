@@ -1113,7 +1113,24 @@
   outline-offset: -2px;
 }
 
-.jenkins-app-bar__controls .bv-lang + .jenkins-button svg,
+.bv-lang-select {
+  background: var(--input-color, #fff);
+  border: 1px solid var(--panel-border-color, #e4e9ee);
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.75rem;
+  min-width: 150px;
+}
+
+.bv-lang-select:focus-visible {
+  outline: 2px solid var(--focus-input-border, var(--accent-color, #0b6aa2));
+  outline-offset: -2px;
+}
+
+.jenkins-app-bar__controls .bv-lang-select + .jenkins-button svg,
 .bv-about .jenkins-button svg {
   fill: currentColor;
   height: 1rem;

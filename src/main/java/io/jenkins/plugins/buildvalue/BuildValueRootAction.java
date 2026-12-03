@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import jenkins.model.Jenkins;
 import org.kohsuke.stapler.HttpResponse;
 import org.kohsuke.stapler.Stapler;
@@ -183,6 +184,46 @@ public class BuildValueRootAction implements RootAction {
         return request != null
                 && request.getLocale() != null
                 && "zh".equals(request.getLocale().getLanguage());
+    }
+
+    /**
+     * Current language code for the About page language selector.
+     *
+     * <p>Maps the request's Locale back to one of the language codes this plugin supports.
+     * Returns "en" when the locale does not match a translated bundle.
+     */
+    public String getCurrentLanguageCode() {
+        var request = org.kohsuke.stapler.Stapler.getCurrentRequest2();
+        if (request == null || request.getLocale() == null) {
+            return "en";
+        }
+        Locale locale = request.getLocale();
+        String lang = locale.getLanguage();
+        String country = locale.getCountry();
+
+        // Languages with country variants
+        if ("zh".equals(lang)) {
+            return "TW".equals(country) ? "zh_TW" : "zh_CN";
+        }
+        if ("pt".equals(lang) && "BR".equals(country)) {
+            return "pt_BR";
+        }
+
+        // Single-language codes
+        return switch (lang) {
+            case "en" -> "en";
+            case "ja" -> "ja";
+            case "ko" -> "ko";
+            case "de" -> "de";
+            case "fr" -> "fr";
+            case "it" -> "it";
+            case "es" -> "es";
+            case "ru" -> "ru";
+            case "nl" -> "nl";
+            case "pl" -> "pl";
+            case "tr" -> "tr";
+            default -> "en";
+        };
     }
 
     /** Probe: same body under a different name, to see whether the name is what fails. */

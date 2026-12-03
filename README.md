@@ -94,14 +94,35 @@ After install, the chart icon at the top right of Jenkins opens the plugin. On t
   </picture>
 </p>
 
-The page address is `/build-stats`. The page is in English unless you choose 中文.
+The page address is `/build-stats`. The page is in English unless you choose one of the other 13 [languages](#languages).
 
 Time, language, the summary, and the status plate sit together at the top right.
 
 - **Time** is 7 days, 30 days, 90 days, or All. The default is All.
-- **Language** is the globe. English is used unless you choose 中文. That choice stays in this browser.
+- **Language** is the globe. English is used unless you choose another language. That choice stays in this browser.
 - **Summary** is off until you turn it on. It shows the note about locally exported records, and the paragraph of runs, machine time, queue time, success rate, and trigger accounts.
 - **Status plate** is on by default, on the Jenkins home page and on each pipeline page. **Home only** keeps the card on the Jenkins home page and hides it after you open a pipeline.
+
+## Languages
+
+The globe offers 14 languages. English is the default.
+
+| Language | Code |
+| --- | --- |
+| English | `en` |
+| 简体中文 (Simplified Chinese) | `zh_CN` |
+| 繁體中文 (Traditional Chinese) | `zh_TW` |
+| 日本語 (Japanese) | `ja` |
+| 한국어 (Korean) | `ko` |
+| Deutsch (German) | `de` |
+| Français (French) | `fr` |
+| Español (Spanish) | `es` |
+| Português (Brazilian Portuguese) | `pt_BR` |
+| Italiano (Italian) | `it` |
+| Nederlands (Dutch) | `nl` |
+| Polski (Polish) | `pl` |
+| Русский (Russian) | `ru` |
+| Türkçe (Turkish) | `tr` |
 
 ## About
 
