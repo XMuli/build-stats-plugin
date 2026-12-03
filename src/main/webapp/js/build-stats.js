@@ -1358,6 +1358,9 @@
    * delegated listener keeps working across that without anything having to re-attach.
    */
 
+  /** Cookie values LanguageFilter accepts. */
+  var LANGS = ["en", "zh_CN", "zh_TW", "ja", "ko", "de", "fr", "it", "es", "pt_BR", "ru", "nl", "pl", "tr"];
+
   function onChange(event) {
     var target = event.target;
     if (!target || !target.closest) {
@@ -1382,6 +1385,15 @@
       return;
     }
 
+    var lang = target.closest("select[data-bv-lang-select]");
+    if (lang) {
+      if (LANGS.indexOf(lang.value) >= 0) {
+        document.cookie = "bv-lang=" + lang.value + "; path=/; max-age=31536000; SameSite=Lax";
+        window.location.reload();
+      }
+      return;
+    }
+
     var logo = target.closest(".bv-logo-file");
     if (logo) {
       acceptLogo(logo);
@@ -1391,16 +1403,6 @@
   function onClick(event) {
     var target = event.target;
     if (!target || !target.closest) {
-      return;
-    }
-
-    var lang = target.closest("[data-bv-lang]");
-    if (lang) {
-      var code = lang.getAttribute("data-bv-lang");
-      if (code === "zh" || code === "en") {
-        document.cookie = "bv-lang=" + code + "; path=/; max-age=31536000; SameSite=Lax";
-        window.location.reload();
-      }
       return;
     }
 

@@ -9,10 +9,23 @@
   <j:set var="repo" value="https://github.com/XMuli/build-stats-plugin"/>
 
   <l:app-bar title="${it.msg('about.title')}">
-    <div class="bv-lang" role="group" aria-label="${it.msg('about.language')}">
-      <button type="button" data-bv-lang="zh" aria-pressed="${it.chinese ? 'true' : 'false'}">中文</button>
-      <button type="button" data-bv-lang="en" aria-pressed="${it.chinese ? 'false' : 'true'}">English</button>
-    </div>
+    <select class="bv-lang-select" data-bv-lang-select="" aria-label="${it.msg('about.language')}">
+      <j:set var="currentLang" value="${it.getCurrentLanguageCode()}"/>
+      <option value="en" selected="${currentLang == 'en' ? 'selected' : null}">English</option>
+      <option value="zh_CN" selected="${currentLang == 'zh_CN' ? 'selected' : null}">简体中文</option>
+      <option value="zh_TW" selected="${currentLang == 'zh_TW' ? 'selected' : null}">繁體中文</option>
+      <option value="ja" selected="${currentLang == 'ja' ? 'selected' : null}">日本語</option>
+      <option value="ko" selected="${currentLang == 'ko' ? 'selected' : null}">한국어</option>
+      <option value="de" selected="${currentLang == 'de' ? 'selected' : null}">Deutsch</option>
+      <option value="fr" selected="${currentLang == 'fr' ? 'selected' : null}">Français</option>
+      <option value="it" selected="${currentLang == 'it' ? 'selected' : null}">Italiano</option>
+      <option value="es" selected="${currentLang == 'es' ? 'selected' : null}">Español</option>
+      <option value="pt_BR" selected="${currentLang == 'pt_BR' ? 'selected' : null}">Português (Brasil)</option>
+      <option value="ru" selected="${currentLang == 'ru' ? 'selected' : null}">Русский</option>
+      <option value="nl" selected="${currentLang == 'nl' ? 'selected' : null}">Nederlands</option>
+      <option value="pl" selected="${currentLang == 'pl' ? 'selected' : null}">Polski</option>
+      <option value="tr" selected="${currentLang == 'tr' ? 'selected' : null}">Türkçe</option>
+    </select>
     <a class="jenkins-button" href="${repo}" target="_blank" rel="noopener noreferrer">
       <l:icon src="symbol-logo-github plugin-ionicons-api"/>
       ${it.msg('about.view')}<span aria-hidden="true"> ↗</span>

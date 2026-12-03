@@ -22,8 +22,9 @@ import java.util.Locale;
  * Optional language for this browser.
  *
  * <p>With no cookie, Jenkins' own locale is used, and a language this plugin does not translate
- * falls back to the English bundle. {@code bv-lang=zh} or {@code bv-lang=en} overrides that for
- * the rest of the request, so the About page switch and the pages reached from it agree.
+ * falls back to the English bundle. Setting {@code bv-lang} to a supported language code overrides
+ * that for the rest of the request, so the About page language selector and the pages reached from
+ * it agree. Supported codes: en, zh_CN, zh_TW, ja, ko, de, fr, it, es, pt_BR, ru, nl, pl, tr.
  */
 public final class LanguageFilter implements Filter {
     static final String COOKIE = "bv-lang";
@@ -55,15 +56,30 @@ public final class LanguageFilter implements Filter {
         chain.doFilter(request, response);
     }
 
-    /** {@code zh} or {@code en} when the cookie is one of those, otherwise no override. */
+    /** Supported language codes mapped to their Locale, or null if not supported. */
     static Locale localeOf(String raw) {
-        if ("zh".equals(raw)) {
-            return Locale.SIMPLIFIED_CHINESE;
+        if (raw == null || raw.isEmpty()) {
+            return null;
         }
-        if ("en".equals(raw)) {
-            return Locale.ENGLISH;
-        }
-        return null;
+        return switch (raw) {
+            case "en" -> Locale.ENGLISH;
+            case "zh_CN" -> Locale.SIMPLIFIED_CHINESE;
+            case "zh_TW" -> Locale.TRADITIONAL_CHINESE;
+            case "ja" -> Locale.JAPANESE;
+            case "ko" -> Locale.KOREAN;
+            case "de" -> Locale.GERMAN;
+            case "fr" -> Locale.FRENCH;
+            case "it" -> Locale.ITALIAN;
+            case "es" -> Locale.of("es");
+            case "pt_BR" -> Locale.of("pt", "BR");
+            case "ru" -> Locale.of("ru");
+            case "nl" -> Locale.of("nl");
+            case "pl" -> Locale.of("pl");
+            case "tr" -> Locale.of("tr");
+            // Cookies written before more languages were added.
+            case "zh" -> Locale.SIMPLIFIED_CHINESE;
+            default -> null;
+        };
     }
 
     private static String cookie(HttpServletRequest request) {
